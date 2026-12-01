@@ -1,6 +1,6 @@
 {
   "name": "@planofocal/ngx-chile",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Angular 17+ adapters for @planofocal/chile-utils: RUT validator and input mask, CLP/UF/UTM and RUT pipes.",
   "keywords": [
     "angular",

@@ -1,6 +1,6 @@
 {
   "name": "@planofocal/nestjs-chile",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "NestJS 10+ adapters for @planofocal/chile-utils: ParseRutPipe, @IsRut and an IndicadoresModule (UF, UTM, dólar, euro) with pluggable providers and cache.",
   "keywords": [
     "nestjs",

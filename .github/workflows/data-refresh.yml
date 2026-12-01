@@ -1,0 +1,47 @@
+name: Data refresh
+
+# Re-downloads the official SUBDERE territorial codes once a month. When the source file
+# changed, regenerates the dataset, runs the integrity tests and opens a pull request for
+# human review. Feriados are not refreshed automatically: every new law or election day is
+# verified by hand against its official text (see packages/chile-utils/FERIADOS-SOURCES.md).
+
+on:
+  schedule:
+    - cron: '17 9 3 * *' # 03 of each month, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  territorio:
+    runs-on: ubuntu-latest
+    if: github.repository == 'marcorojas24/chile-utils'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/territorio/fetch-cut.ts
+      - run: node scripts/territorio/generate.ts
+      - run: pnpm vitest run --project chile-utils
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/territorio
+          commit-message: 'fix(territorio): update dataset from the SUBDERE source'
+          title: 'fix(territorio): update dataset from the SUBDERE source'
+          body: |
+            The monthly check found a new version of SUBDERE's CUT workbook.
+
+            - [ ] Review `scripts/territorio/cut.tsv` (one line per región/provincia/comuna)
+            - [ ] Check the legal norm behind the change and update `meta.json` if needed
+            - [ ] Add a changeset (`pnpm changeset`)
+
+            Pull requests opened with the default token do not trigger CI: close and reopen
+            this one (or push a commit) to run the checks.
+          labels: data
+          delete-branch: true

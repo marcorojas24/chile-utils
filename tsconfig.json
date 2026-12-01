@@ -6,5 +6,5 @@
     "erasableSyntaxOnly": true,
     "types": ["node"]
   },
-  "include": ["scripts/**/*.ts", "*.ts", "*.js"]
+  "include": ["scripts/**/*.ts", "*.ts", "*.js", "docs/.vitepress/*.ts"]
 }

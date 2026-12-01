@@ -26,10 +26,8 @@ export interface RutValidationErrors {
 export function rutValidator(control: AbstractControl): RutValidationErrors | null {
   const value: unknown = control.value;
   if (value === null || value === undefined || value === '') return null;
-  if (typeof value !== 'string') {
-    return { rut: { code: 'INVALID_FORMAT', message: 'El RUT debe ser un texto.' } };
-  }
-  const result = parseRut(value);
+  // parseRut reports non-string values as INVALID_FORMAT.
+  const result = parseRut(value as string);
   return result.ok ? null : { rut: result.error };
 }
 

@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Tooling (Vitest 5, tsup 9) needs Node >= 22.12. Runtime support for older Node
+        # versions is checked against the built output in the `runtime` job.
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      # Adapters type-check against the core's published typings, so build first.
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test:coverage
+      - run: pnpm check:package
+      - name: Smoke-test the built packages with plain Node
+        run: |
+          pnpm --filter @planofocal/chile-utils test:smoke
+          pnpm --filter @planofocal/nestjs-chile test:smoke
+      - name: Run the Angular suite against the AOT-linked build
+        run: |
+          pnpm --filter @planofocal/ngx-chile link:dist
+          NGX_CHILE_TARGET=dist pnpm vitest run --project ngx-chile
+      - if: matrix.node == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-dist
+          path: packages/chile-utils/dist
+          retention-days: 1
+
+  runtime:
+    name: Runtime (Node ${{ matrix.node }})
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: core-dist
+          path: packages/chile-utils/dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      # The core has no runtime dependencies: no install step, just Node and the build.
+      - working-directory: packages/chile-utils
+        run: node smoke/smoke.mjs && node smoke/smoke.cjs
+
+  browsers:
+    name: Browsers (Chromium, Firefox, WebKit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm test:browser
+
+  angular-latest:
+    name: Angular latest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Build with the pinned Angular 17 toolchain, exactly as released…
+      - run: pnpm build
+      # …then upgrade the framework and test both the sources (JIT) and the linked build.
+      - name: Install the latest Angular
+        run: >
+          pnpm --filter @planofocal/ngx-chile add -D
+          @angular/common@latest @angular/compiler@latest @angular/compiler-cli@latest
+          @angular/core@latest @angular/forms@latest @angular/platform-browser@latest
+          @angular/platform-browser-dynamic@latest zone.js@latest
+      - run: pnpm vitest run --project ngx-chile
+      - run: |
+          pnpm --filter @planofocal/ngx-chile link:dist
+          NGX_CHILE_TARGET=dist pnpm vitest run --project ngx-chile
+
+  nestjs:
+    name: NestJS ${{ matrix.nest }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 10 (the minimum) runs in the quality job.
+        nest: ['11', 'latest']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install NestJS ${{ matrix.nest }}
+        run: >
+          pnpm --filter @planofocal/nestjs-chile add -D
+          @nestjs/common@${{ matrix.nest }} @nestjs/core@${{ matrix.nest }}
+          @nestjs/testing@${{ matrix.nest }} @nestjs/platform-express@${{ matrix.nest }}
+          class-validator@latest
+      - run: pnpm build
+      - run: pnpm vitest run --project nestjs-chile
+      - run: pnpm --filter @planofocal/nestjs-chile test:smoke

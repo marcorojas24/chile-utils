@@ -53,13 +53,8 @@ export class ParseRutPipe implements PipeTransform<unknown, string | undefined> 
     if (this.optional && (value === undefined || value === null || value === '')) {
       return undefined;
     }
-    const result =
-      typeof value === 'string'
-        ? parseRut(value)
-        : ({
-            ok: false,
-            error: { code: 'INVALID_FORMAT', message: 'El RUT debe ser un texto.' },
-          } as const);
+    // parseRut reports missing values as EMPTY and non-strings as INVALID_FORMAT.
+    const result = parseRut(value as string);
     if (!result.ok) throw this.exceptionFactory(result.error, metadata);
     return formatRut(result.value, { style: this.style });
   }

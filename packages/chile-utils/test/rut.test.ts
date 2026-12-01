@@ -90,7 +90,7 @@ describe('parseRut', () => {
     ['   ', 'EMPTY'],
     [undefined, 'EMPTY'],
     [null, 'EMPTY'],
-    [12345678, 'EMPTY'],
+    [12345678, 'INVALID_FORMAT'],
     ['12,345,678-5', 'INVALID_CHARACTER'],
     ['12.345.678–5', 'INVALID_CHARACTER'], // en dash
     ['12_345_678-5', 'INVALID_CHARACTER'],
@@ -130,6 +130,14 @@ describe('validateRut', () => {
     expect(validateRut('12.345.678-5')).toBe(true);
     expect(validateRut('12.345.678-4')).toBe(false);
     expect(validateRut(undefined as unknown as string)).toBe(false);
+    expect(parseRut(null as unknown as string)).toMatchObject({
+      ok: false,
+      error: { code: 'EMPTY' },
+    });
+    expect(parseRut(123456785 as unknown as string)).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_FORMAT' },
+    });
   });
 
   it('accepts company RUTs above 50.000.000', () => {

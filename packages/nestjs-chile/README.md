@@ -1,6 +1,6 @@
 # @planofocal/nestjs-chile
 
-NestJS 10+ adapters for [`@planofocal/chile-utils`](../chile-utils).
+NestJS 10+ adapters for [`@planofocal/chile-utils`](https://www.npmjs.com/package/@planofocal/chile-utils).
 
 ```ts
 import { IndicadoresModule, CmfProvider, ParseRutPipe } from '@planofocal/nestjs-chile';

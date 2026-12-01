@@ -1,6 +1,6 @@
 # @planofocal/ngx-chile
 
-Angular 17+ adapters for [`@planofocal/chile-utils`](../chile-utils): standalone RUT
+Angular 17+ adapters for [`@planofocal/chile-utils`](https://www.npmjs.com/package/@planofocal/chile-utils): standalone RUT
 validator and input mask, plus `rut`, `clp`, `uf` and `utm` pipes.
 
 ```ts

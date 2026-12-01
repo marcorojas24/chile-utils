@@ -1,0 +1,31 @@
+name: Data correction (feriados, comunas)
+description: A holiday, region, province or comuna is missing or wrong.
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Data changes are only accepted with an **official source**: the law or decree on
+        [BCN LeyChile](https://www.bcn.cl/leychile), a Dirección del Trabajo ruling, or
+        SUBDERE's territorial codes. News articles are not enough.
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Dataset
+      options: [Feriados, Territorio (regiones, provincias, comunas)]
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What is wrong or missing
+      placeholder: 'Feriado regional de Magallanes, 21 de septiembre, desde 2027'
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source (URL)
+      placeholder: https://www.bcn.cl/leychile/navegar?idNorma=...
+    validations:
+      required: true

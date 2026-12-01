@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 10
+    groups:
+      tooling:
+        dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      # Build-time floors: the Angular adapter is compiled with 17 and the NestJS adapter is
+      # tested against 10 so the published output works across the whole peer range. Newer
+      # majors are covered by the compat jobs in CI.
+      - dependency-name: '@angular/*'
+        update-types: [version-update:semver-major]
+      - dependency-name: 'ng-packagr'
+        update-types: [version-update:semver-major]
+      - dependency-name: '@nestjs/*'
+        update-types: [version-update:semver-major]
+      # TypeScript upgrades are gated by typescript-eslint and ng-packagr: done by hand.
+      - dependency-name: 'typescript'
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      - dependency-name: 'zone.js'
+        update-types: [version-update:semver-minor, version-update:semver-major]

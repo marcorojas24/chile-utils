@@ -88,7 +88,10 @@ export function computeDv(body: string | number): RutDv {
  * else r.error.code;      // 'INVALID_DV' | ...
  */
 export function parseRut(rut: string): Result<ParsedRut, RutError> {
-  if (typeof rut !== 'string') return err(rutError('EMPTY'));
+  // Runtime guard for JavaScript callers and untyped input (forms, request bodies).
+  const input: unknown = rut;
+  if (input === null || input === undefined) return err(rutError('EMPTY'));
+  if (typeof input !== 'string') return err(rutError('INVALID_FORMAT'));
   const trimmed = rut.trim();
   if (trimmed === '') return err(rutError('EMPTY'));
   if (!ALLOWED_CHARS.test(trimmed)) return err(rutError('INVALID_CHARACTER'));

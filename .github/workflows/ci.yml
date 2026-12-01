@@ -32,9 +32,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
-      - run: pnpm lint
-      # Adapters type-check against the core's published typings, so build first.
+      # Type-aware lint and type-checking of the adapters resolve the core through its
+      # built typings (as consumers do), so build first.
       - run: pnpm build
+      - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test:coverage
       - run: pnpm check:package

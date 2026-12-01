@@ -9,7 +9,7 @@ Requirements: Node.js ≥ 22.12 and pnpm (the exact version is pinned in `packag
 
 ```sh
 pnpm install
-pnpm build        # the adapters type-check against the core's build output
+pnpm build        # adapters lint and type-check against the core's build output
 pnpm test         # all packages
 ```
 

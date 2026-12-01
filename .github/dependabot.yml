@@ -29,5 +29,19 @@ updates:
       # TypeScript upgrades are gated by typescript-eslint and ng-packagr: done by hand.
       - dependency-name: 'typescript'
         update-types: [version-update:semver-minor, version-update:semver-major]
+      # Deliberate floors / peer-locked versions (Dependabot reports them as update_not_possible):
+      # - @types/node follows the oldest Node line used by the tooling (22).
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # - @babel/core 7 is what the Angular 17 linker (compiler-cli) runs on.
+      - dependency-name: '@babel/core'
+        update-types: [version-update:semver-major]
+      # - class-validator: NestJS tests run against the oldest supported 0.x line;
+      #   newer lines are covered by the NestJS compat jobs in CI.
+      - dependency-name: 'class-validator'
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      # - playwright must match the version @vitest/browser-playwright expects; bump both together.
+      - dependency-name: 'playwright'
+        update-types: [version-update:semver-minor, version-update:semver-major]
       - dependency-name: 'zone.js'
         update-types: [version-update:semver-minor, version-update:semver-major]

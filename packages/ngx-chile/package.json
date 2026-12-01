@@ -1,0 +1,59 @@
+{
+  "name": "@planofocal/ngx-chile",
+  "version": "0.0.0",
+  "description": "Angular 17+ adapters for @planofocal/chile-utils: RUT validator and input mask, CLP/UF/UTM and RUT pipes.",
+  "keywords": [
+    "angular",
+    "chile",
+    "rut",
+    "validator",
+    "input-mask",
+    "clp",
+    "uf",
+    "pipe"
+  ],
+  "license": "MIT",
+  "author": "Marco Rojas",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcorojas24/chile-utils.git",
+    "directory": "packages/ngx-chile"
+  },
+  "homepage": "https://marcorojas24.github.io/chile-utils/angular",
+  "bugs": "https://github.com/marcorojas24/chile-utils/issues",
+  "sideEffects": false,
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json && node scripts/finalize-dist.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:package": "publint --strict . && attw --pack dist --profile esm-only",
+    "link:dist": "node scripts/link-dist.mjs"
+  },
+  "peerDependencies": {
+    "@angular/core": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0",
+    "@angular/forms": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0"
+  },
+  "dependencies": {
+    "@planofocal/chile-utils": "workspace:^",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/common": "~17.3.12",
+    "@angular/compiler": "~17.3.12",
+    "@angular/compiler-cli": "~17.3.12",
+    "@angular/core": "~17.3.12",
+    "@angular/forms": "~17.3.12",
+    "@angular/platform-browser": "~17.3.12",
+    "@angular/platform-browser-dynamic": "~17.3.12",
+    "@babel/core": "^7.28.0",
+    "jsdom": "^31.0.1",
+    "ng-packagr": "~17.3.0",
+    "rxjs": "^7.8.2",
+    "typescript": "~5.4.5",
+    "zone.js": "~0.14.10"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "directory": "dist"
+  }
+}

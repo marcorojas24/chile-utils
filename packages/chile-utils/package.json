@@ -1,6 +1,6 @@
 {
   "name": "@planofocal/chile-utils",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency, framework-agnostic Chilean utilities: RUT, territorio (CUT), CLP/UF/UTM and feriados.",
   "keywords": [
     "chile",

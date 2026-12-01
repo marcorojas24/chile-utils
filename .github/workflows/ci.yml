@@ -71,6 +71,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
+          # No pnpm in this job: skip the automatic cache setup driven by `packageManager`.
+          package-manager-cache: false
       # The core has no runtime dependencies: no install step, just Node and the build.
       - working-directory: packages/chile-utils
         run: node smoke/smoke.mjs && node smoke/smoke.cjs

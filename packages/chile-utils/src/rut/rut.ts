@@ -191,6 +191,45 @@ export function significantRutChars(input: string): string {
   return out;
 }
 
+/** Result of {@link maskRut}: the formatted text and where the caret belongs in it. */
+export interface RutMask {
+  readonly value: string;
+  readonly caret: number;
+}
+
+/**
+ * Framework-agnostic input mask step: formats a partially typed RUT with
+ * {@link formatRutPartial} and maps the caret so it stays right after the same significant
+ * character the user was editing (separators inserted or removed before it do not move it).
+ *
+ * @param input Raw text currently in the field.
+ * @param caret Caret offset in `input`; defaults to the end. Clamped to `[0, input.length]`.
+ *
+ * @example maskRut('123456785', 4) // { value: '12.345.678-5', caret: 5 }
+ */
+export function maskRut(
+  input: string,
+  caret: number = input.length,
+  options: FormatRutOptions = {},
+): RutMask {
+  const value = formatRutPartial(input, options);
+  const safeCaret = Number.isFinite(caret)
+    ? Math.min(Math.max(Math.trunc(caret), 0), input.length)
+    : input.length;
+  const target = significantRutChars(input.slice(0, safeCaret)).length;
+  if (target === 0) return { value, caret: 0 };
+  let seen = 0;
+  for (let i = 0; i < value.length; i++) {
+    const ch = value.charCodeAt(i);
+    // digits and 'K' are the only significant characters in formatted output
+    if ((ch >= 48 && ch <= 57) || ch === 75) {
+      seen++;
+      if (seen === target) return { value, caret: i + 1 };
+    }
+  }
+  return { value, caret: value.length };
+}
+
 function groupThousands(digits: string): string {
   return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }

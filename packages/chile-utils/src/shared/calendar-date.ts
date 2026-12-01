@@ -93,3 +93,37 @@ export function toEpochDayFromInput(input: DateInput): number {
   }
   return toEpochDay(year, month, day);
 }
+
+/** True when `value` is a real `YYYY-MM-DD` calendar date (e.g. rejects `2025-02-30`). */
+export function isCalendarDate(value: unknown): value is CalendarDate {
+  if (typeof value !== 'string') return false;
+  const match = ISO_DATE.exec(value);
+  if (match === null) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
+}
+
+let santiagoFormatter: Intl.DateTimeFormat | undefined;
+
+/**
+ * The calendar date in Chile's official time zone (`America/Santiago`, daylight saving
+ * included) at instant `now`. Requires an `Intl` with time-zone data, available in every
+ * browser and in Node's default (full-ICU) build.
+ *
+ * @example todayInChile(new Date('2025-06-21T02:42:00Z')) // '2025-06-20'
+ */
+export function todayInChile(now: Date = new Date()): CalendarDate {
+  if (Number.isNaN(now.getTime())) throw new RangeError('Invalid Date');
+  santiagoFormatter ??= new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Santiago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const parts = santiagoFormatter.formatToParts(now);
+  const get = (type: Intl.DateTimeFormatPartTypes): number =>
+    Number(parts.find((part) => part.type === type)?.value);
+  return formatCalendarDate(get('year'), get('month'), get('day'));
+}

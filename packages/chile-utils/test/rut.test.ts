@@ -4,6 +4,7 @@ import {
   computeDv,
   formatRut,
   formatRutPartial,
+  maskRut,
   InvalidRutError,
   parseRut,
   significantRutChars,
@@ -219,4 +220,38 @@ describe('generateRut (testing entry point)', () => {
       expect(() => generateRut(options)).toThrow(RangeError);
     },
   );
+});
+
+describe('maskRut', () => {
+  it.each([
+    // [input, caret, expected value, expected caret]
+    ['123456785', 9, '12.345.678-5', 12],
+    ['123456785', 4, '12.345.678-5', 5],
+    ['123456785', 0, '12.345.678-5', 0],
+    ['12.345.6785', 8, '12.345.678-5', 8],
+    ['00012', 4, '1-2', 1],
+    ['abc', 2, '', 0],
+    ['1', 1, '1', 1],
+    ['12345678k', 9, '12.345.678-K', 12],
+  ] as const)('maskRut(%j, %i)', (input, caret, value, expectedCaret) => {
+    expect(maskRut(input, caret)).toEqual({ value, caret: expectedCaret });
+  });
+
+  it('defaults the caret to the end and clamps out-of-range carets', () => {
+    expect(maskRut('123456785')).toEqual({ value: '12.345.678-5', caret: 12 });
+    expect(maskRut('123456785', 99).caret).toBe(12);
+    expect(maskRut('123456785', -3).caret).toBe(0);
+    expect(maskRut('123456785', Number.NaN).caret).toBe(12);
+  });
+
+  it('honours the style option', () => {
+    expect(maskRut('12.345.678-5', 6, { style: 'compact' })).toEqual({
+      value: '123456785',
+      caret: 5,
+    });
+  });
+
+  it('caps the caret at the end when trailing input was dropped', () => {
+    expect(maskRut('1234567890123', 13)).toEqual({ value: '12.345.678-9', caret: 12 });
+  });
 });

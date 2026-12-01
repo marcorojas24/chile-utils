@@ -5,7 +5,9 @@ import {
   computeDv,
   formatRut,
   formatRutPartial,
+  maskRut,
   parseRut,
+  significantRutChars,
   validateRut,
   type RutFormatStyle,
 } from '../src/rut/index.js';
@@ -80,6 +82,19 @@ describe('rut properties', () => {
         const compact = `${b}${computeDv(b)}`;
         expect(formatRutPartial(compact)).toBe(formatRut(compact));
         expect(cleanRut(formatRut(compact))).toBe(compact);
+      }),
+    );
+  });
+
+  it('maskRut keeps the caret after the same significant character', () => {
+    fc.assert(
+      fc.property(fc.string({ maxLength: 20 }), fc.nat({ max: 25 }), style, (input, caret, s) => {
+        const { value, caret: out } = maskRut(input, caret, { style: s });
+        expect(value).toBe(formatRutPartial(input, { style: s }));
+        expect(out).toBeGreaterThanOrEqual(0);
+        expect(out).toBeLessThanOrEqual(value.length);
+        const before = significantRutChars(input.slice(0, Math.min(caret, input.length)));
+        expect(significantRutChars(value.slice(0, out))).toBe(before);
       }),
     );
   });

@@ -24,4 +24,5 @@ export type {
   FeriadoType,
   FeriadosOptions,
 } from './types.js';
+export { isCalendarDate, todayInChile } from '../shared/calendar-date.js';
 export type { CalendarDate, DateInput } from '../shared/calendar-date.js';

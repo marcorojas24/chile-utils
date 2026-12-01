@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     if: github.repository == 'marcorojas24/chile-utils'
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -29,7 +29,7 @@ jobs:
       - run: node scripts/territorio/fetch-cut.ts
       - run: node scripts/territorio/generate.ts
       - run: pnpm vitest run --project chile-utils
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           branch: data/territorio
           commit-message: 'fix(territorio): update dataset from the SUBDERE source'

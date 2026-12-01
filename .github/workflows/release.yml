@@ -19,16 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     if: github.repository == 'marcorojas24/chile-utils'
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # With pending changesets this opens/updates the "Version Packages" PR. Once that PR
       # is merged, it builds and publishes every package whose version is not on npm yet.
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
           version: pnpm version-packages
           publish: pnpm release

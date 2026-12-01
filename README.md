@@ -53,6 +53,119 @@ searchComunas('ñuño')[0].code; // '13120'
 
 📚 **Documentation:** https://marcorojas24.github.io/chile-utils/
 
+## Modules
+
+### RUT
+
+```ts
+import { parseRut, formatRut, maskRut } from '@planofocal/chile-utils/rut';
+
+parseRut('12.345.678-9');
+// { ok: false, error: { code: 'INVALID_DV', message: 'RUT check digit does not match' } }
+formatRut('12.345.678-5', { style: 'dash' }); // '12345678-5'
+```
+
+Error codes: `EMPTY`, `INVALID_CHARACTER`, `INVALID_FORMAT`, `TOO_SHORT`, `TOO_LONG`,
+`INVALID_DV`. `generateRut()` (subpath `rut/testing`) creates valid fixtures.
+[Docs →](https://marcorojas24.github.io/chile-utils/core/rut)
+
+### Moneda (CLP, UF, UTM)
+
+```ts
+import { formatCLP, formatUF, parseCLP, ufToClp } from '@planofocal/chile-utils/moneda';
+
+formatCLP(-1234); // '$-1.234' (CLDR es-CL)
+formatUF(1234.5); // 'UF 1.234,50'
+parseCLP('$1.234.567'); // { ok: true, value: 1234567 }
+ufToClp(2.5, 39643.59); // 99109
+```
+
+[Docs →](https://marcorojas24.github.io/chile-utils/core/moneda)
+
+### Feriados
+
+```ts
+import { getFeriados, isFeriado, addDiasHabiles } from '@planofocal/chile-utils/feriados';
+
+isFeriado('2025-06-20'); // true — Día de los Pueblos Indígenas (winter solstice, Ley 21.357)
+getFeriados(2025, { territory: '15' }); // national + Arica y Parinacota (7 June)
+addDiasHabiles('2025-09-22', -1); // '2025-09-17'
+```
+
+Years 2024–2099. Each `Feriado` includes `law`, `irrenunciable`, `scope` and `movedFrom`.
+[Docs →](https://marcorojas24.github.io/chile-utils/core/feriados)
+
+### Territorio
+
+```ts
+import { getRegiones, getComuna, findComuna } from '@planofocal/chile-utils/territorio';
+
+getRegiones({ order: 'geographic' })[0].name; // 'Arica y Parinacota'
+getComuna(13101); // { code: '13101', name: 'Santiago', provinciaCode: '131', regionCode: '13' }
+findComuna('nunoa')?.name; // 'Ñuñoa'
+```
+
+[Docs →](https://marcorojas24.github.io/chile-utils/core/territorio)
+
+### Angular
+
+```ts
+import { CHILE_FORMS, CHILE_PIPES, rutValidator } from '@planofocal/ngx-chile';
+
+@Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, CHILE_FORMS, CHILE_PIPES],
+  template: `<input [formControl]="rut" chRutInput /> {{ total | clp }}`,
+})
+export class ClienteComponent {
+  readonly rut = new FormControl('', [Validators.required, rutValidator]);
+  total = 1234567;
+}
+```
+
+[Docs →](https://marcorojas24.github.io/chile-utils/angular/)
+
+### NestJS
+
+```ts
+import { IndicadoresModule, IndicadoresService, ParseRutPipe } from '@planofocal/nestjs-chile';
+import { IsRut } from '@planofocal/nestjs-chile/class-validator';
+
+@Module({ imports: [IndicadoresModule.forRoot({ isGlobal: true })] }) // mindicador.cl
+export class AppModule {}
+
+@Get(':rut')
+find(@Param('rut', ParseRutPipe) rut: string) {} // '12345678-5', or 400 with the error code
+
+class CreateClienteDto {
+  @IsRut() rut!: string;
+}
+```
+
+`IndicadoresService` returns UF, UTM, dólar and euro (mindicador.cl or the official CMF API)
+with caching and request de-duplication. [Docs →](https://marcorojas24.github.io/chile-utils/nestjs/)
+
+## Compatibility
+
+| Package                    | Runtime / framework                 | Tested in CI                                     |
+| -------------------------- | ----------------------------------- | ------------------------------------------------ |
+| `@planofocal/chile-utils`  | Node ≥ 18, modern browsers (ES2020) | Node 18, 20, 22, 24 · Chromium, Firefox, WebKit  |
+| `@planofocal/ngx-chile`    | Angular 17–22                       | Angular 17 and latest (sources and linked build) |
+| `@planofocal/nestjs-chile` | NestJS 10–12, Node ≥ 18             | NestJS 10, 11 and latest                         |
+
+## Development
+
+```sh
+pnpm install
+pnpm build            # adapters lint and type-check against the core's build
+pnpm test             # 355 tests across the three packages
+pnpm test:coverage    # thresholds: 95 % core, 90 % adapters
+pnpm lint && pnpm typecheck && pnpm check:package
+```
+
+Releases are automated with [Changesets](https://github.com/changesets/changesets): merging
+the "Version Packages" pull request publishes to npm with provenance.
+
 ## Resumen en español
 
 **chile-utils** reúne utilidades chilenas para TypeScript: validar, formatear y enmascarar

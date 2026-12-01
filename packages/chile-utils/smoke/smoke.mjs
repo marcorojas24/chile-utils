@@ -6,6 +6,7 @@ import { validateRut, formatRut, parseRut } from '@planofocal/chile-utils/rut';
 import { generateRut } from '@planofocal/chile-utils/rut/testing';
 import { formatCLP, formatUF, clpToUf } from '@planofocal/chile-utils/moneda';
 import { getFeriados, addDiasHabiles } from '@planofocal/chile-utils/feriados';
+import { findComuna, getRegiones } from '@planofocal/chile-utils/territorio';
 import * as root from '@planofocal/chile-utils';
 
 assert.equal(validateRut('12.345.678-5'), true);
@@ -17,5 +18,7 @@ assert.equal(formatUF(1.005), 'UF 1,01');
 assert.equal(clpToUf(1_000_000, 39643.59), 25.22);
 assert.equal(getFeriados(2025).length, 19);
 assert.equal(addDiasHabiles('2025-09-17', 1), '2025-09-22');
+assert.equal(getRegiones().length, 16);
+assert.equal(findComuna('nunoa')?.code, '13120');
 assert.equal(root.formatRut, formatRut, 'barrel and subpath must share module instances');
 console.log(`ESM smoke OK on Node ${process.version}`);

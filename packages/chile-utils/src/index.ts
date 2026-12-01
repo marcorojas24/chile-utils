@@ -10,3 +10,4 @@
 export * from './rut/index.js';
 export * from './moneda/index.js';
 export * from './feriados/index.js';
+export * from './territorio/index.js';

@@ -82,6 +82,16 @@
         "default": "./dist/feriados/index.cjs"
       }
     },
+    "./territorio": {
+      "import": {
+        "types": "./dist/territorio/index.d.ts",
+        "default": "./dist/territorio/index.js"
+      },
+      "require": {
+        "types": "./dist/territorio/index.d.cts",
+        "default": "./dist/territorio/index.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -97,6 +107,9 @@
       ],
       "feriados": [
         "./dist/feriados/index.d.cts"
+      ],
+      "territorio": [
+        "./dist/territorio/index.d.cts"
       ]
     }
   },

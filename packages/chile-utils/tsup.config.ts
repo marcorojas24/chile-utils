@@ -7,6 +7,7 @@ export default defineConfig({
     'rut/testing': 'src/rut/testing.ts',
     'moneda/index': 'src/moneda/index.ts',
     'feriados/index': 'src/feriados/index.ts',
+    'territorio/index': 'src/territorio/index.ts',
   },
   format: ['esm', 'cjs'],
   target: 'es2020',

@@ -191,6 +191,12 @@ describe('isFeriado / getFeriadosOn', () => {
     },
   );
 
+  it('rejects non-string, non-Date input from JavaScript callers', () => {
+    expect(() => isFeriado(20250918 as unknown as `${number}-${number}-${number}`)).toThrow(
+      RangeError,
+    );
+  });
+
   it('rejects invalid Date objects', () => {
     expect(() => isFeriado(new Date(Number.NaN))).toThrow(RangeError);
   });

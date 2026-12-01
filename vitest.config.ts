@@ -2,7 +2,11 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    projects: ['packages/*/vitest.config.ts'],
+    // Browser projects need Playwright browsers installed; opt in with VITEST_BROWSER=1.
+    projects: [
+      'packages/*/vitest.config.ts',
+      ...(process.env['VITEST_BROWSER'] === '1' ? ['packages/*/vitest.browser.config.ts'] : []),
+    ],
     coverage: {
       provider: 'v8',
       include: ['packages/chile-utils/src/**/*.ts'],

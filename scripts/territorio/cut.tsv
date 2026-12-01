@@ -1,0 +1,418 @@
+R	01	Tarapacá	TPCA
+R	02	Antofagasta	ANTOF
+R	03	Atacama	ATCMA
+R	04	Coquimbo	COQ
+R	05	Valparaíso	VALPO
+R	06	Libertador General Bernardo O'Higgins	LGBO
+R	07	Maule	MAULE
+R	08	Biobío	BBIO
+R	09	La Araucanía	ARAUC
+R	10	Los Lagos	LAGOS
+R	11	Aysén del General Carlos Ibáñez del Campo	AYSEN
+R	12	Magallanes y de la Antártica Chilena	MAG
+R	13	Metropolitana de Santiago	RM
+R	14	Los Ríos	RIOS
+R	15	Arica y Parinacota	AyP
+R	16	Ñuble	NUBLE
+P	011	Iquique
+P	014	Tamarugal
+P	021	Antofagasta
+P	022	El Loa
+P	023	Tocopilla
+P	031	Copiapó
+P	032	Chañaral
+P	033	Huasco
+P	041	Elqui
+P	042	Choapa
+P	043	Limarí
+P	051	Valparaíso
+P	052	Isla de Pascua
+P	053	Los Andes
+P	054	Petorca
+P	055	Quillota
+P	056	San Antonio
+P	057	San Felipe de Aconcagua
+P	058	Marga Marga
+P	061	Cachapoal
+P	062	Cardenal Caro
+P	063	Colchagua
+P	071	Talca
+P	072	Cauquenes
+P	073	Curicó
+P	074	Linares
+P	081	Concepción
+P	082	Arauco
+P	083	Biobío
+P	091	Cautín
+P	092	Malleco
+P	101	Llanquihue
+P	102	Chiloé
+P	103	Osorno
+P	104	Palena
+P	111	Coyhaique
+P	112	Aysén
+P	113	Capitán Prat
+P	114	General Carrera
+P	121	Magallanes
+P	122	Antártica Chilena
+P	123	Tierra del Fuego
+P	124	Última Esperanza
+P	131	Santiago
+P	132	Cordillera
+P	133	Chacabuco
+P	134	Maipo
+P	135	Melipilla
+P	136	Talagante
+P	141	Valdivia
+P	142	Ranco
+P	151	Arica
+P	152	Parinacota
+P	161	Diguillín
+P	162	Itata
+P	163	Punilla
+C	01101	Iquique
+C	01107	Alto Hospicio
+C	01401	Pozo Almonte
+C	01402	Camiña
+C	01403	Colchane
+C	01404	Huara
+C	01405	Pica
+C	02101	Antofagasta
+C	02102	Mejillones
+C	02103	Sierra Gorda
+C	02104	Taltal
+C	02201	Calama
+C	02202	Ollagüe
+C	02203	San Pedro de Atacama
+C	02301	Tocopilla
+C	02302	María Elena
+C	03101	Copiapó
+C	03102	Caldera
+C	03103	Tierra Amarilla
+C	03201	Chañaral
+C	03202	Diego de Almagro
+C	03301	Vallenar
+C	03302	Alto del Carmen
+C	03303	Freirina
+C	03304	Huasco
+C	04101	La Serena
+C	04102	Coquimbo
+C	04103	Andacollo
+C	04104	La Higuera
+C	04105	Paiguano
+C	04106	Vicuña
+C	04201	Illapel
+C	04202	Canela
+C	04203	Los Vilos
+C	04204	Salamanca
+C	04301	Ovalle
+C	04302	Combarbalá
+C	04303	Monte Patria
+C	04304	Punitaqui
+C	04305	Río Hurtado
+C	05101	Valparaíso
+C	05102	Casablanca
+C	05103	Concón
+C	05104	Juan Fernández
+C	05105	Puchuncaví
+C	05107	Quintero
+C	05109	Viña del Mar
+C	05201	Isla de Pascua
+C	05301	Los Andes
+C	05302	Calle Larga
+C	05303	Rinconada
+C	05304	San Esteban
+C	05401	La Ligua
+C	05402	Cabildo
+C	05403	Papudo
+C	05404	Petorca
+C	05405	Zapallar
+C	05501	Quillota
+C	05502	Calera
+C	05503	Hijuelas
+C	05504	La Cruz
+C	05506	Nogales
+C	05601	San Antonio
+C	05602	Algarrobo
+C	05603	Cartagena
+C	05604	El Quisco
+C	05605	El Tabo
+C	05606	Santo Domingo
+C	05701	San Felipe
+C	05702	Catemu
+C	05703	Llaillay
+C	05704	Panquehue
+C	05705	Putaendo
+C	05706	Santa María
+C	05801	Quilpué
+C	05802	Limache
+C	05803	Olmué
+C	05804	Villa Alemana
+C	06101	Rancagua
+C	06102	Codegua
+C	06103	Coinco
+C	06104	Coltauco
+C	06105	Doñihue
+C	06106	Graneros
+C	06107	Las Cabras
+C	06108	Machalí
+C	06109	Malloa
+C	06110	Mostazal
+C	06111	Olivar
+C	06112	Peumo
+C	06113	Pichidegua
+C	06114	Quinta de Tilcoco
+C	06115	Rengo
+C	06116	Requínoa
+C	06117	San Vicente
+C	06201	Pichilemu
+C	06202	La Estrella
+C	06203	Litueche
+C	06204	Marchihue
+C	06205	Navidad
+C	06206	Paredones
+C	06301	San Fernando
+C	06302	Chépica
+C	06303	Chimbarongo
+C	06304	Lolol
+C	06305	Nancagua
+C	06306	Palmilla
+C	06307	Peralillo
+C	06308	Placilla
+C	06309	Pumanque
+C	06310	Santa Cruz
+C	07101	Talca
+C	07102	Constitución
+C	07103	Curepto
+C	07104	Empedrado
+C	07105	Maule
+C	07106	Pelarco
+C	07107	Pencahue
+C	07108	Río Claro
+C	07109	San Clemente
+C	07110	San Rafael
+C	07201	Cauquenes
+C	07202	Chanco
+C	07203	Pelluhue
+C	07301	Curicó
+C	07302	Hualañé
+C	07303	Licantén
+C	07304	Molina
+C	07305	Rauco
+C	07306	Romeral
+C	07307	Sagrada Familia
+C	07308	Teno
+C	07309	Vichuquén
+C	07401	Linares
+C	07402	Colbún
+C	07403	Longaví
+C	07404	Parral
+C	07405	Retiro
+C	07406	San Javier
+C	07407	Villa Alegre
+C	07408	Yerbas Buenas
+C	08101	Concepción
+C	08102	Coronel
+C	08103	Chiguayante
+C	08104	Florida
+C	08105	Hualqui
+C	08106	Lota
+C	08107	Penco
+C	08108	San Pedro de la Paz
+C	08109	Santa Juana
+C	08110	Talcahuano
+C	08111	Tomé
+C	08112	Hualpén
+C	08201	Lebu
+C	08202	Arauco
+C	08203	Cañete
+C	08204	Contulmo
+C	08205	Curanilahue
+C	08206	Los Alamos
+C	08207	Tirúa
+C	08301	Los Angeles
+C	08302	Antuco
+C	08303	Cabrero
+C	08304	Laja
+C	08305	Mulchén
+C	08306	Nacimiento
+C	08307	Negrete
+C	08308	Quilaco
+C	08309	Quilleco
+C	08310	San Rosendo
+C	08311	Santa Bárbara
+C	08312	Tucapel
+C	08313	Yumbel
+C	08314	Alto Biobío
+C	09101	Temuco
+C	09102	Carahue
+C	09103	Cunco
+C	09104	Curarrehue
+C	09105	Freire
+C	09106	Galvarino
+C	09107	Gorbea
+C	09108	Lautaro
+C	09109	Loncoche
+C	09110	Melipeuco
+C	09111	Nueva Imperial
+C	09112	Padre Las Casas
+C	09113	Perquenco
+C	09114	Pitrufquén
+C	09115	Pucón
+C	09116	Saavedra
+C	09117	Teodoro Schmidt
+C	09118	Toltén
+C	09119	Vilcún
+C	09120	Villarrica
+C	09121	Cholchol
+C	09201	Angol
+C	09202	Collipulli
+C	09203	Curacautín
+C	09204	Ercilla
+C	09205	Lonquimay
+C	09206	Los Sauces
+C	09207	Lumaco
+C	09208	Purén
+C	09209	Renaico
+C	09210	Traiguén
+C	09211	Victoria
+C	10101	Puerto Montt
+C	10102	Calbuco
+C	10103	Cochamó
+C	10104	Fresia
+C	10105	Frutillar
+C	10106	Los Muermos
+C	10107	Llanquihue
+C	10108	Maullín
+C	10109	Puerto Varas
+C	10201	Castro
+C	10202	Ancud
+C	10203	Chonchi
+C	10204	Curaco de Vélez
+C	10205	Dalcahue
+C	10206	Puqueldón
+C	10207	Queilén
+C	10208	Quellón
+C	10209	Quemchi
+C	10210	Quinchao
+C	10301	Osorno
+C	10302	Puerto Octay
+C	10303	Purranque
+C	10304	Puyehue
+C	10305	Río Negro
+C	10306	San Juan de la Costa
+C	10307	San Pablo
+C	10401	Chaitén
+C	10402	Futaleufú
+C	10403	Hualaihué
+C	10404	Palena
+C	11101	Coyhaique
+C	11102	Lago Verde
+C	11201	Aysén
+C	11202	Cisnes
+C	11203	Guaitecas
+C	11301	Cochrane
+C	11302	O'Higgins
+C	11303	Tortel
+C	11401	Chile Chico
+C	11402	Río Ibáñez
+C	12101	Punta Arenas
+C	12102	Laguna Blanca
+C	12103	Río Verde
+C	12104	San Gregorio
+C	12201	Cabo de Hornos
+C	12202	Antártica
+C	12301	Porvenir
+C	12302	Primavera
+C	12303	Timaukel
+C	12401	Natales
+C	12402	Torres del Paine
+C	13101	Santiago
+C	13102	Cerrillos
+C	13103	Cerro Navia
+C	13104	Conchalí
+C	13105	El Bosque
+C	13106	Estación Central
+C	13107	Huechuraba
+C	13108	Independencia
+C	13109	La Cisterna
+C	13110	La Florida
+C	13111	La Granja
+C	13112	La Pintana
+C	13113	La Reina
+C	13114	Las Condes
+C	13115	Lo Barnechea
+C	13116	Lo Espejo
+C	13117	Lo Prado
+C	13118	Macul
+C	13119	Maipú
+C	13120	Ñuñoa
+C	13121	Pedro Aguirre Cerda
+C	13122	Peñalolén
+C	13123	Providencia
+C	13124	Pudahuel
+C	13125	Quilicura
+C	13126	Quinta Normal
+C	13127	Recoleta
+C	13128	Renca
+C	13129	San Joaquín
+C	13130	San Miguel
+C	13131	San Ramón
+C	13132	Vitacura
+C	13201	Puente Alto
+C	13202	Pirque
+C	13203	San José de Maipo
+C	13301	Colina
+C	13302	Lampa
+C	13303	Tiltil
+C	13401	San Bernardo
+C	13402	Buin
+C	13403	Calera de Tango
+C	13404	Paine
+C	13501	Melipilla
+C	13502	Alhué
+C	13503	Curacaví
+C	13504	María Pinto
+C	13505	San Pedro
+C	13601	Talagante
+C	13602	El Monte
+C	13603	Isla de Maipo
+C	13604	Padre Hurtado
+C	13605	Peñaflor
+C	14101	Valdivia
+C	14102	Corral
+C	14103	Lanco
+C	14104	Los Lagos
+C	14105	Máfil
+C	14106	Mariquina
+C	14107	Paillaco
+C	14108	Panguipulli
+C	14201	La Unión
+C	14202	Futrono
+C	14203	Lago Ranco
+C	14204	Río Bueno
+C	15101	Arica
+C	15102	Camarones
+C	15201	Putre
+C	15202	General Lagos
+C	16101	Chillán
+C	16102	Bulnes
+C	16103	Chillán Viejo
+C	16104	El Carmen
+C	16105	Pemuco
+C	16106	Pinto
+C	16107	Quillón
+C	16108	San Ignacio
+C	16109	Yungay
+C	16201	Quirihue
+C	16202	Cobquecura
+C	16203	Coelemu
+C	16204	Ninhue
+C	16205	Portezuelo
+C	16206	Ranquil
+C	16207	Treguaco
+C	16301	San Carlos
+C	16302	Coihueco
+C	16303	Ñiquén
+C	16304	San Fabián
+C	16305	San Nicolás
